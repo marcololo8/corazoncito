@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Valeria ❤️</title>
+
+<style>
+
+/* FONDO EXTERIOR ROSA CLARO SUAVE */
+body{
+    margin:0;
+    background:#9532a8;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+/* SOBRE */
+.envelope{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:260px;
+    height:180px;
+    background:#ff8fab;
+    border-radius:12px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+.envelope:hover{
+    transform:translate(-50%,-50%) scale(1.05);
+}
+
+/* TAPA */
+.flap{
+    position:absolute;
+    top:-90px;
+    width:0;
+    height:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-bottom:90px solid #ff6f91;
+    transition:0.7s;
+}
+
+/* CORAZON SELLO */
+.sello{
+    font-size:32px;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* ABRIR SOBRE */
+.abierto .flap{
+    transform:rotateX(180deg);
+    top:-20px;
+}
+
+/* CONTENIDO */
+.contenido{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    text-align:center;
+    display:none;
+}
+
+/* TARJETA */
+.card{
+    background:#ffffff;
+    width:270px;
+    margin:auto;
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+    animation:subirCard 1s ease;
+}
+
+@keyframes subirCard{
+    from{transform:translateY(50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+/* NOMBRE */
+.nombre{
+    font-size:26px;
+    font-weight:bold;
+    color:#ff4d6d;
+    animation:aparecerTexto 2s ease;
+}
+
+/* FOTO */
+.foto{
+    width:150px;
+    height:190px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-top:12px;
+    box-shadow:0 10px 15px rgba(0,0,0,0.2);
+    animation:zoom 1.5s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+/* FRASE */
+.frase{
+    margin-top:18px;
+    font-size:15px;
+    color:#333;
+    padding:0 10px;
+    line-height:1.4;
+    animation:aparecerTexto 3s ease;
+}
+
+@keyframes aparecerTexto{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* CONTADOR */
+#contador{
+    margin-top:18px;
+    font-size:36px;
+    font-weight:bold;
+    color:#ff3b5c;
+    animation:latidoTexto 1.5s infinite;
+}
+
+@keyframes latidoTexto{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+/* CORAZONES */
+.bubble{
+    position:absolute;
+    font-size:22px;
+    animation:subir 4s linear infinite;
+}
+
+@keyframes subir{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-700px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="cancion.mp3"></audio>
+
+<div class="envelope" id="sobre" onclick="abrirSobre()">
+    <div class="flap"></div>
+    <div class="sello">❤️</div>
+</div>
+
+<div class="contenido" id="contenido">
+
+    <div class="card">
+
+        <div class="nombre">Valeria ❤️</div>
+
+        <img src="foto.jpg" class="foto">
+
+        <div class="frase">
+        “Eres mía, porque ni tan tuya has sido, como has ya sido mía.
+        Y no eres mía como pertenencia como un objeto, eres mía como un vínculo perpetuo”
+        </div>
+
+        <div id="contador"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function abrirSobre(){
+    document.getElementById("sobre").classList.add("abierto");
+    document.getElementById("contenido").style.display="block";
+    document.getElementById("musica").play();
+    lanzarCorazones();
+}
+
+function lanzarCorazones(){
+    setInterval(()=>{
+        let corazon = document.createElement("div");
+        corazon.className="bubble";
+        corazon.innerHTML="❤️";
+        corazon.style.left=Math.random()*100+"%";
+        corazon.style.top="100%";
+        document.body.appendChild(corazon);
+        setTimeout(()=>{corazon.remove()},4000);
+    },300);
+}
+
+const fechaInicio = new Date("Oct 29, 2025 00:00:00").getTime();
+
+setInterval(()=>{
+    const ahora = new Date().getTime();
+    const diferencia = ahora - fechaInicio;
+
+    const dias = Math.floor(diferencia / (1000*60*60*24));
+    const hrs = Math.floor((diferencia % (1000*60*60*24)) / (1000*60*60));
+    const min = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+    const seg = Math.floor((diferencia % (1000*60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+    dias + " días " + hrs + " hrs<br>" +
+    min + " min " + seg + " seg";
+},1000);
+
+</script>
+
+</body>
+</html>
